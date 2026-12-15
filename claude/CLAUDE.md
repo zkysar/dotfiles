@@ -64,6 +64,10 @@ improvise:
   Never access it unprompted, and never surface journal or daily notes.
 - **Adding or debugging an MCP server** → `mcp-server-config` skill. Registration
   is required in two separate config files.
+- **Home lab / NAS / `zachnas`, or anything hosted on it** → read
+  `~/projects/homelab/CLAUDE.md` first, then that service's README in the same
+  repo. They cover how to connect and run commands. Do this before probing the
+  machine or telling me to run something there myself.
 - **Todoist** → `todoist` skill. Personal conventions change how the data reads.
 - **Writing prose I'll read or send** → `unslop` skill. The catalog of AI tells
   and how to fix each one.
