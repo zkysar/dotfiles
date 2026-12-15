@@ -34,16 +34,19 @@ nas() {
   fi
   ssh -t zachnas "$enter $f"
 }
-# One way in: a plain interactive `ssh zachnas` opens the toolbox, same as `nas`.
-# Anything with extra args or piped I/O is untouched, so scripts keep working.
+# One way in: typing `ssh zachnas` (or `ssh zachnas claude ...`) prints the right
+# command instead of connecting, since the raw DSM shell has no claude or dotfiles.
+# Other commands and piped I/O are untouched, so scripts keep working.
 # For the raw DSM shell (e.g. toolbox is down): `command ssh zachnas`.
 ssh() {
-  if [[ $# -eq 1 && "$1" == zachnas && -t 0 && -t 1 ]]; then
-    echo "ssh zachnas -> nas (toolbox). Raw NAS shell: command ssh zachnas" >&2
-    nas
-  else
-    command ssh "$@"
+  if [[ "$1" == zachnas && -t 0 && -t 1 ]] && [[ $# -eq 1 || "$2" == claude || "$2" == "claude "* ]]; then
+    echo "Not connected. Use the toolbox instead:" >&2
+    echo "  nas" >&2
+    [[ $# -gt 1 ]] && echo "  ${*:2}    (once inside)" >&2
+    echo "Raw NAS shell: command ssh zachnas" >&2
+    return 1
   fi
+  command ssh "$@"
 }
 alias nas-update="ssh -t zachnas 'sudo /usr/local/bin/docker exec -u 1026:100 toolbox sh -lc \"git -C \$HOME/projects/dotfiles pull --ff-only && \$HOME/projects/dotfiles/bin/link\"'"
 
