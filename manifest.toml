@@ -131,11 +131,6 @@ platform = "macos"
 dest     = "~/Library/LaunchAgents/com.zachkysar.jpr-pipeline.plist"
 
 [[link]]
-src      = "launchd/com.zachkysar.paperstem-import.plist"
-platform = "macos"
-dest     = "~/Library/LaunchAgents/com.zachkysar.paperstem-import.plist"
-
-[[link]]
 src      = "paperstem/import.json"
 platform = "macos"
 dest     = "~/.config/paperstem/import.json"

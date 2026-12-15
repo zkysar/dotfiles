@@ -62,7 +62,7 @@
       "accelerator": "Shift+Ctrl+Cmd+C"
     },
     "localAgentModeTrustedFolders": [
-      "/Users/zachkysar/projects/personal"
+      "/Users/zachkysar/projects/apps/personal"
     ],
     "coworkScheduledTasksEnabled": true,
     "ccdScheduledTasksEnabled": true,
