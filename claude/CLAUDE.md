@@ -120,7 +120,7 @@ nvim, git, claude/, launchd plists, etc.) are symlinks into it. `manifest.toml`
 in the repo is the authoritative list.
 
 **Before editing any config in `$HOME`:** run `readlink -f <path>`. If it
-resolves into `~/projects/dotfiles/`, edit the repo source and commit there —
+resolves into `~/projects/dotfiles/`, edit the repo source, commit there, and run `dots push` right away —
 don't edit the `$HOME` path as if it were standalone.
 
 **Before writing a new config file in `$HOME`:** ask whether it should live in
