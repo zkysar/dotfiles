@@ -24,11 +24,19 @@ alias gyroflow="/Applications/Gyroflow.app/Contents/MacOS/gyroflow"
 # Full docker path: Container Manager's binary isn't on sudo's secure_path.
 nas() {
   local enter="sudo /usr/local/bin/docker exec -it -u 1026:100 -w /volume1/homes/zachkysar toolbox toolbox-login"
+  # Start the container if it's stopped (restart policy won't after a manual stop).
+  if ! ssh zachnas 'd="sudo -n /usr/local/bin/docker"
+    [ "$($d inspect -f "{{.State.Running}}" toolbox)" = true ] && exit 0
+    echo "nas: toolbox was stopped, starting it..." >&2
+    $d start toolbox >/dev/null'; then
+    echo "nas: can't reach the NAS or start the toolbox (see error above)." >&2
+    return 1
+  fi
   if [ "$1" = "--bare" ]; then ssh -t zachnas "$enter"; return; fi
   local f="/dev/shm/toolbox-secrets.$$.$RANDOM.env"
   dots keys nas-env | ssh zachnas "sudo /usr/local/bin/docker exec -i -u 1026:100 toolbox sh -c 'umask 077; cat > $f'"
   if [ "${pipestatus[1]}" -ne 0 ] || [ "${pipestatus[2]}" -ne 0 ]; then
-    echo "nas: no secrets injected (Keychain locked / connect failed). Use 'nas --bare' for a secret-less shell." >&2
+    echo "nas: no secrets injected (Keychain locked?). Use 'nas --bare' for a secret-less shell." >&2
     ssh zachnas "sudo /usr/local/bin/docker exec -u 1026:100 toolbox rm -f $f" 2>/dev/null
     return 1
   fi
