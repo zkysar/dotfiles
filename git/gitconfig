@@ -6,7 +6,6 @@
 #	name = Zach Kysar
 #	email = zachkysar@zachs-mbp.lan
 [credential]
-	helper = store
 	helper = 
 	helper = /usr/local/share/gcm-core/git-credential-manager
 [credential "https://dev.azure.com"]
