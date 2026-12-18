@@ -79,8 +79,6 @@ _load_keychain_secrets() {
 }
 [ -f "$HOME/.dotfiles-keychain-names" ] && zsh-defer _load_keychain_secrets
 
-# Terraform completion (needs bashcompinit from common.zsh — defer so it runs after)
-zsh-defer complete -o nospace -C /opt/homebrew/bin/terraform terraform
 
 # GitHub Issue Manager completion
 if [ -f /Users/zachkysar/git/claude-tools/gh-issue-manager/completions/gh-issue-manager.zsh ]; then

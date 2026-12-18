@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Weekly updates and cache cleanup, run by
+# launchd/com.zachkysar.weekly-maintenance.plist.
+set -uo pipefail
+
+export PATH="/opt/homebrew/bin:$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export HOMEBREW_NO_ASK=1
+
+NPM_CACHE_MAX_GB=2
+NPX_MAX_AGE_DAYS=30
+
+# Official Homebrew command-line packages only. It skips:
+#   - apps (casks), which can prompt for a password
+#   - pinned packages (databases): brew list --pinned
+#   - third-party taps (names with a slash): less vetted, and some build from
+#     source, where one failure stops the whole upgrade halfway
+upgrade_brew() {
+  brew update || return 1
+  local pinned outdated
+  pinned="$(brew list --pinned)" || return 1
+  outdated="$(brew outdated --formula --quiet)" || return 1
+  outdated="$(grep -v / <<<"$outdated" | grep -vxF -e "$pinned" | grep .)"
+  [ -n "$outdated" ] || { echo "nothing to upgrade"; return 0; }
+  # Word splitting intended: one argument per package name.
+  # shellcheck disable=SC2086
+  brew upgrade --formula $outdated
+}
+
+# npm download caches only: anything removed is downloaded again when needed.
+# The uv cache is left out: it grows slowly, and claude-mem keeps it locked.
+clean_caches() {
+  local npm_dir="$HOME/.npm" size_kb
+  if [ -d "$npm_dir/_cacache" ]; then
+    size_kb="$(du -sk "$npm_dir/_cacache" | cut -f1)"
+    if [ "$size_kb" -gt $((NPM_CACHE_MAX_GB * 1024 * 1024)) ]; then
+      echo "clearing npm cache ($((size_kb / 1024)) MB)"
+      npm cache clean --force || return 1
+    fi
+  fi
+  if [ -d "$npm_dir/_npx" ]; then
+    find "$npm_dir/_npx" -mindepth 1 -maxdepth 1 -type d \
+      -mtime +"$NPX_MAX_AGE_DAYS" -print -exec rm -rf {} + || return 1
+  fi
+}
+
+echo "=== $(date) ==="
+failed=0
+upgrade_brew || { echo "FAILED: brew upgrade"; failed=1; }
+clean_caches || { echo "FAILED: cache cleanup"; failed=1; }
+
+if [ "$failed" = 1 ]; then
+  osascript -e 'display notification "See ~/Library/Logs/weekly-maintenance.log" with title "Weekly maintenance failed"'
+  exit 1
+fi
+echo "weekly-maintenance: ok"

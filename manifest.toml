@@ -173,6 +173,6 @@ platform = "macos"
 dest     = "~/Library/Preferences/pnpm/config.yaml"
 
 [[link]]
-src      = "launchd/com.zachkysar.brew-weekly.plist"
+src      = "launchd/com.zachkysar.weekly-maintenance.plist"
 platform = "macos"
-dest     = "~/Library/LaunchAgents/com.zachkysar.brew-weekly.plist"
+dest     = "~/Library/LaunchAgents/com.zachkysar.weekly-maintenance.plist"

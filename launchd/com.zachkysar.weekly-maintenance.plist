@@ -4,11 +4,11 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.zachkysar.brew-weekly</string>
+  <string>com.zachkysar.weekly-maintenance</string>
 
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/zachkysar/projects/dotfiles/shell/brew-weekly</string>
+    <string>/Users/zachkysar/projects/dotfiles/shell/weekly-maintenance</string>
   </array>
 
   <key>StartCalendarInterval</key>
@@ -25,9 +25,9 @@
   <false/>
 
   <key>StandardOutPath</key>
-  <string>/Users/zachkysar/Library/Logs/brew-weekly.log</string>
+  <string>/Users/zachkysar/Library/Logs/weekly-maintenance.log</string>
 
   <key>StandardErrorPath</key>
-  <string>/Users/zachkysar/Library/Logs/brew-weekly.log</string>
+  <string>/Users/zachkysar/Library/Logs/weekly-maintenance.log</string>
 </dict>
 </plist>
