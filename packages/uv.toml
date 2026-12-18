@@ -1,0 +1,4 @@
+# Ignore Python packages published in the last 7 days, so malicious releases
+# have time to be caught.
+# Override for an urgent fix: uv --no-config <command>
+exclude-newer = "7 days"

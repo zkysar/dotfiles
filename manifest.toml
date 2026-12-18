@@ -155,3 +155,24 @@ dest     = "~/.local/bin/media-import"
 src      = "~/projects/utils/media-import/completions/_media-import"
 platform = "macos"
 dest     = "~/.zsh/external-completions/_media-import"
+
+# 7-day wait on newly published packages (supply-chain protection).
+# npm's equivalent is set by bin/bootstrap instead: `npm login` writes tokens
+# into ~/.npmrc, so that file must never be tracked here.
+[[link]]
+src  = "packages/uv.toml"
+dest = "~/.config/uv/uv.toml"
+
+[[link]]
+src  = "packages/bunfig.toml"
+dest = "~/.bunfig.toml"
+
+[[link]]
+src      = "packages/pnpm-config.yaml"
+platform = "macos"
+dest     = "~/Library/Preferences/pnpm/config.yaml"
+
+[[link]]
+src      = "launchd/com.zachkysar.brew-weekly.plist"
+platform = "macos"
+dest     = "~/Library/LaunchAgents/com.zachkysar.brew-weekly.plist"

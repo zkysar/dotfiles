@@ -1,7 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "mcp__mermaid__generate_mermaid_diagram",
       "Bash(obsidian *)"
     ],
     "deny": [

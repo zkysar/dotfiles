@@ -8,22 +8,6 @@
       ],
       "env": {}
     },
-    "context7": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@upstash/context7-mcp"
-      ],
-      "env": {}
-    },
-    "mermaid": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-mermaid"
-      ],
-      "env": {}
-    },
     "davinci-resolve": {
       "command": "/opt/homebrew/bin/python3.12",
       "args": [

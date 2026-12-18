@@ -1,0 +1,5 @@
+# Wait 7 days before installing a newly published package, so malicious
+# releases have time to be caught. Unit: seconds.
+# Override for an urgent fix: bun install --minimum-release-age=0
+[install]
+minimumReleaseAge = 604800

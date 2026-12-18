@@ -48,6 +48,12 @@ bootstrap_macos() {
     fi
   done
 
+  # 7-day wait on new npm releases. Not a tracked file: npm stores tokens in it.
+  if command -v npm >/dev/null 2>&1; then
+    npm config set min-release-age=7 --location=user
+    echo "✓ npm 7-day release wait"
+  fi
+
   echo ""
   echo "Cloning declared project repos…"
   while IFS=$'\t' read -r repo path; do

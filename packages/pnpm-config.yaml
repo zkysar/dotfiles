@@ -1,0 +1,4 @@
+# Wait 7 days before installing a newly published package, so malicious
+# releases have time to be caught. Unit: minutes.
+# Override for an urgent fix: pnpm install --config.minimumReleaseAge=0
+minimumReleaseAge: 10080
