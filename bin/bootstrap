@@ -29,17 +29,7 @@ bootstrap_macos() {
   echo "Updating Homebrew…"
   brew update
 
-  echo "Tapping third-party brew repos…"
-  for tap in vincentkoc/tap; do
-    if brew tap | grep -qx "$tap"; then
-      echo "✓ tap $tap"
-    else
-      echo "→ tapping $tap"
-      brew tap "$tap"
-    fi
-  done
-
-  for pkg in git neovim tmux fzf zoxide jq keepercommander gitleaks tokenjuice; do
+  for pkg in git neovim tmux fzf zoxide jq keepercommander gitleaks rtk; do
     if brew list "$pkg" >/dev/null 2>&1; then
       echo "✓ $pkg"
     else

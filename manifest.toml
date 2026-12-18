@@ -53,6 +53,11 @@ platform = "macos"
 dest     = "~/.claude/CLAUDE.md"
 
 [[link]]
+src      = "claude/RTK.md"
+platform = "macos"
+dest     = "~/.claude/RTK.md"
+
+[[link]]
 src      = "claude/commands"
 platform = "macos"
 dest     = "~/.claude/commands"

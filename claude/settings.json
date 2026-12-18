@@ -10,6 +10,7 @@
     ],
     "ask": [
       "Bash(git push *)",
+      "Bash(rtk git push *)",
       "Bash(dots push *)"
     ],
     "defaultMode": "auto"
@@ -37,14 +38,13 @@
         ]
       }
     ],
-    "PostToolUse": [
+    "PreToolUse": [
       {
         "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/tokenjuice-post-tool-use.sh",
-            "statusMessage": "compacting bash output with tokenjuice"
+            "command": "rtk hook claude"
           }
         ]
       }

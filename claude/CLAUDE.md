@@ -139,3 +139,5 @@ invoking `keeper` directly — when a new secret is needed, ask the user to run
 `dots keys add NAME` in their own terminal (it prompts for the value; passing
 it on argv would leak to shell history and `ps`). See the dotfiles repo
 CLAUDE.md for the full flow.
+
+@RTK.md
