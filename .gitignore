@@ -14,6 +14,7 @@ claude/**/*.log
 
 # Account skills Claude Code syncs from claude.ai (auto-managed, re-downloaded)
 claude/skills/synced/
+claude/skills/.trash/
 
 # Editor/OS noise
 .DS_Store
