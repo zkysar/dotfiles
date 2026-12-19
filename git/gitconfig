@@ -17,3 +17,8 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+# Send GitHub SSH addresses over HTTPS, so every repo signs in with the
+# Keychain-backed helper above and no GitHub SSH key is needed.
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+	insteadOf = ssh://git@github.com/
