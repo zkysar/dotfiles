@@ -56,3 +56,8 @@ Host zachlaptop
 	ControlPersist yes
 	ServerAliveInterval 60
 	ServerAliveCountMax 3
+
+# Read key passphrases from the macOS Keychain, so passphrase-protected keys
+# work without prompting (scripts and background jobs included).
+Host *
+	UseKeychain yes
