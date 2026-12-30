@@ -68,6 +68,8 @@ improvise:
   `~/projects/homelab/CLAUDE.md` first, then that service's README in the same
   repo. They cover how to connect and run commands. Do this before probing the
   machine or telling me to run something there myself.
+- **Google Drive** → use `rclone` with the `gdrive:` remote (e.g. `rclone lsf gdrive:`),
+  not the Drive connector or a browser.
 - **Todoist** → `todoist` skill. Personal conventions change how the data reads.
 - **Writing prose I'll read or send** → `unslop` skill. The catalog of AI tells
   and how to fix each one.
