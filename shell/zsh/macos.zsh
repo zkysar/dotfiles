@@ -11,6 +11,10 @@ export PATH="$PATH:/Users/zachkysar/.lmstudio/bin"
 export PATH="$PATH:/Users/zachkysar/Library/Python/3.9/bin"
 export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 
+# Homebrew completions (same line `brew shellenv` emits). Without it zsh falls
+# back to its own stale copies, e.g. a _rclone that can't complete remote folders.
+fpath[1,0]="/opt/homebrew/share/zsh/site-functions"
+
 # Google Cloud SDK
 source '/opt/homebrew/share/google-cloud-sdk/path.zsh.inc'
 zsh-defer source '/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc'
