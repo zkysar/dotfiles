@@ -69,7 +69,8 @@ improvise:
   repo. They cover how to connect and run commands. Do this before probing the
   machine or telling me to run something there myself.
 - **Google Drive** → use `rclone` with the `gdrive:` remote (e.g. `rclone lsf gdrive:`),
-  not the Drive connector or a browser.
+  not the Drive connector or a browser. Before adding, moving, or sorting files,
+  read the Drive's rules: `rclone cat gdrive:AGENTS.md`.
 - **Todoist** → `todoist` skill. Personal conventions change how the data reads.
 - **Writing prose I'll read or send** → `unslop` skill. The catalog of AI tells
   and how to fix each one.
