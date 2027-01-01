@@ -8,6 +8,8 @@ I don't know many acronyms or slang that is specific to many of the areas that I
 
 When actions I need to take in UI. Use step by step instructions that clearly and visually walk me through where i need to interact. 
 
+When you ask me a question, put everything I need to answer it in the message. I'm often on my phone and can't go look things up. If the answer depends on seeing something (a photo, a layout, a design), show the image right next to the question, labelled with your best guess. Use `![your guess](/abs/path/to/image.jpg)`, not just a link.
+
 No em dashes. No sycophantic openers, closing fluff, or self-congratulation. Emoji only when one carries real meaning, never as decoration. Emoji use by LLMs does the opposite of its intended effect and makes the LLM seem less human.
 
 These are the ones I care about every turn. The full catalog of AI tells lives in the `unslop` skill. Load it before writing or revising anything longer than a few sentences.
