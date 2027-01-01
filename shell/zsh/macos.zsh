@@ -91,3 +91,6 @@ fi
 
 # Dotfiles drift nag
 [ -x "$HOME/projects/dotfiles/bin/doctor" ] && zsh-defer -1 -2 "$HOME/projects/dotfiles/bin/doctor" --quiet
+
+# Claude writes bash-style commands, so make its zsh behave like bash
+[[ -n "$CLAUDECODE" ]] && setopt no_nomatch sh_word_split
